@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>House Designer 3D</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11l9-7 9 7v10H3z' fill='%231e40af'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z" fill="#60a5fa" /></svg>
+        <span>House Designer <b>3D</b></span>
+      </div>
+      <div class="group">
+        <button class="btn ghost" id="btn-new">New</button>
+        <button class="btn ghost" id="btn-open">Open</button>
+        <button class="btn ghost" id="btn-save" title="Ctrl+S">Save</button>
+        <button class="btn ghost" id="btn-sample">Sample house</button>
+        <input type="file" id="file-open" accept=".json,application/json" hidden />
+      </div>
+      <div class="group">
+        <button class="btn ghost icon" id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+        <button class="btn ghost icon" id="btn-redo" title="Redo (Ctrl+Y)">↷</button>
+      </div>
+      <div class="group seg">
+        <button data-view="plan">2D Plan</button>
+        <button data-view="split">Split</button>
+        <button data-view="3d">3D</button>
+      </div>
+      <div class="spacer"></div>
+      <div class="dropdown">
+        <button class="btn primary" id="btn-export">Export ▾</button>
+        <div class="menu" id="export-menu">
+          <button id="ex-blueprints"><b>Blueprint set…</b><small>PDF / print / SVG — plans, electrical, HVAC</small></button>
+          <button id="ex-dxf"><b>CAD drawing (.dxf)</b><small>Layered plan per level for AutoCAD etc.</small></button>
+          <button id="ex-glb"><b>3D model (.glb)</b><small>For Blender, SketchUp, viewers</small></button>
+          <button id="ex-png"><b>3D rendering (.jpg)</b><small>Snapshot of the current 3D view</small></button>
+          <button id="ex-json"><b>Project file (.json)</b><small>Re-open later with Open</small></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app">
+      <aside class="palette" id="palette"></aside>
+      <main class="stage">
+        <div class="pane plan-pane">
+          <div class="pane-bar">
+            <div id="levels" class="levels"></div>
+            <div class="spacer"></div>
+            <div id="layers" class="layers"></div>
+          </div>
+          <div class="canvas-wrap"><canvas id="plan"></canvas>
+            <div class="zoom">
+              <button id="zoom-out" title="Zoom out">−</button>
+              <button id="zoom-fit" title="Zoom to fit (F)">Fit</button>
+              <button id="zoom-in" title="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="pane view-pane">
+          <div class="pane-bar"><span class="pane-title">3D View</span><div class="spacer"></div><div id="view3d-opts" class="layers"></div></div>
+          <div id="view3d" class="canvas-wrap"></div>
+        </div>
+      </main>
+      <aside class="side" id="side"></aside>
+    </div>
+    <footer class="status" id="status">Ready</footer>
+
+    <div class="modal" id="bp-modal">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Blueprint set</h2>
+          <label class="field inline">Sheet size <select id="bp-size"></select></label>
+          <div class="spacer"></div>
+          <button class="btn" id="bp-svg">Sheet SVG</button>
+          <button class="btn" id="bp-dxf">DXF</button>
+          <button class="btn" id="bp-html">HTML set</button>
+          <button class="btn" id="bp-print">Print</button>
+          <button class="btn primary" id="bp-pdf">Download PDF</button>
+          <button class="btn ghost-dark icon" id="bp-close" title="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="bp-list" id="bp-list"></div>
+          <div class="bp-view" id="bp-view"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
